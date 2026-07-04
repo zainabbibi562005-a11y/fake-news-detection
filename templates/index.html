@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Fake News Detector</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:
+            radial-gradient(circle at top left,#ff00ff33,transparent 40%),
+            radial-gradient(circle at bottom right,#7c3aed55,transparent 40%),
+            linear-gradient(135deg,#050816,#0f172a,#111827);
+            overflow:hidden;
+            position:relative;
+        }
+
+        /* Animated Grid */
+
+        .grid{
+            position:absolute;
+            width:100%;
+            height:100%;
+            background-image:
+            linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size:40px 40px;
+            z-index:-2;
+        }
+
+        /* Glow Effects */
+
+        .circle{
+            position:absolute;
+            border-radius:50%;
+            filter:blur(100px);
+            opacity:0.6;
+            animation:float 6s infinite alternate;
+        }
+
+        .circle1{
+            width:400px;
+            height:400px;
+            background:#ff00ff;
+            top:-150px;
+            left:-100px;
+        }
+
+        .circle2{
+            width:350px;
+            height:350px;
+            background:#7c3aed;
+            bottom:-120px;
+            right:-100px;
+        }
+
+        @keyframes float{
+            from{
+                transform:translateY(0);
+            }
+            to{
+                transform:translateY(30px);
+            }
+        }
+
+        /* Main Card */
+
+        .container{
+            width:90%;
+            max-width:850px;
+
+            padding:40px;
+
+            border-radius:30px;
+
+            background:rgba(255,255,255,0.08);
+
+            backdrop-filter:blur(25px);
+
+            border:1px solid rgba(255,255,255,0.1);
+
+            box-shadow:
+            0 0 40px rgba(168,85,247,0.3),
+            0 0 80px rgba(236,72,153,0.15);
+
+            color:white;
+
+            animation:fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(20px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        h1{
+            text-align:center;
+            font-size:42px;
+            font-weight:700;
+            margin-bottom:10px;
+
+            background:linear-gradient(
+            90deg,
+            #ff00ff,
+            #c084fc,
+            #60a5fa);
+
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        .subtitle{
+            text-align:center;
+            color:#cbd5e1;
+            margin-bottom:25px;
+        }
+
+        textarea{
+            width:100%;
+            height:220px;
+
+            padding:20px;
+
+            border:none;
+            outline:none;
+            resize:none;
+
+            border-radius:20px;
+
+            background:rgba(255,255,255,0.07);
+
+            color:white;
+
+            font-size:16px;
+
+            border:1px solid rgba(255,255,255,0.1);
+
+            transition:0.3s;
+        }
+
+        textarea:focus{
+            border:1px solid #c084fc;
+
+            box-shadow:
+            0 0 20px rgba(192,132,252,0.6);
+        }
+
+        textarea::placeholder{
+            color:#cbd5e1;
+        }
+
+        .btn{
+            width:100%;
+
+            padding:18px;
+
+            margin-top:25px;
+
+            border:none;
+
+            border-radius:18px;
+
+            background:linear-gradient(
+            90deg,
+            #ec4899,
+            #a855f7);
+
+            color:white;
+
+            font-size:18px;
+            font-weight:600;
+
+            cursor:pointer;
+
+            transition:0.4s;
+        }
+
+        .btn:hover{
+            transform:translateY(-4px);
+
+            box-shadow:
+            0 0 20px #ec4899,
+            0 0 40px #a855f7;
+        }
+
+        /* Stats */
+
+        .stats{
+            display:flex;
+            gap:15px;
+            margin-top:25px;
+            margin-bottom:10px;
+        }
+
+        .box{
+            flex:1;
+
+            padding:15px;
+
+            text-align:center;
+
+            border-radius:15px;
+
+            background:rgba(255,255,255,0.05);
+
+            border:1px solid rgba(255,255,255,0.08);
+        }
+
+        .box h2{
+            color:#c084fc;
+            margin-bottom:5px;
+        }
+
+        .box span{
+            color:#cbd5e1;
+            font-size:14px;
+        }
+
+        /* Results */
+
+        .result{
+            margin-top:30px;
+
+            padding:20px;
+
+            border-radius:18px;
+
+            text-align:center;
+
+            font-size:26px;
+
+            font-weight:600;
+        }
+
+        .fake{
+            background:rgba(239,68,68,0.2);
+            border:1px solid rgba(239,68,68,0.5);
+            color:#fca5a5;
+        }
+
+        .true{
+            background:rgba(34,197,94,0.2);
+            border:1px solid rgba(34,197,94,0.5);
+            color:#86efac;
+        }
+
+        footer{
+            margin-top:25px;
+            text-align:center;
+            color:#94a3b8;
+            font-size:14px;
+        }
+
+        @media(max-width:768px){
+
+            .container{
+                padding:25px;
+            }
+
+            h1{
+                font-size:30px;
+            }
+
+            .stats{
+                flex-direction:column;
+            }
+
+            textarea{
+                height:180px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="grid"></div>
+
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+
+    <div class="container">
+
+        <h1>🤖 AI Fake News Detector</h1>
+
+        <p class="subtitle">
+            Detect whether a news article is Fake or True using Artificial Intelligence & Machine Learning
+        </p>
+
+        <div class="stats">
+
+            <div class="box">
+                <h2>95%</h2>
+                <span>Accuracy</span>
+            </div>
+
+            <div class="box">
+                <h2>AI</h2>
+                <span>Powered</span>
+            </div>
+
+            <div class="box">
+                <h2>24/7</h2>
+                <span>Detection</span>
+            </div>
+
+        </div>
+
+        <form action="/predict" method="POST">
+
+            <textarea
+                name="news"
+                placeholder="Paste your news article here..."
+                required></textarea>
+
+            <button class="btn" type="submit">
+                🚀 Analyze News
+            </button>
+
+        </form>
+
+        {% if prediction %}
+
+            {% if prediction == "Fake News" %}
+
+                <div class="result fake">
+                    🚨 {{ prediction }}
+                </div>
+
+            {% else %}
+
+                <div class="result true">
+                    ✅ {{ prediction }}
+                </div>
+
+            {% endif %}
+
+        {% endif %}
+
+        <footer>
+            ⚡ Powered by Flask • Machine Learning • Artificial Intelligence
+        </footer>
+
+    </div>
+
+</body>
+</html>
